@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://assets.stuebler.org/</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/background.jpg</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/favicon.ico</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/footer.html</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/footer.js</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/style.css</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/theater.js</loc>
+  </url>
+  <url>
+       <loc>https://assets.stuebler.org/wall.css</loc>
+  </url>
+</urlset>
