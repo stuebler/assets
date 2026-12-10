@@ -687,13 +687,12 @@ body::before {
 
     box-shadow:
         0 6px 20px rgba(0, 0, 0, 0.25);
-}
-
-.photo-grid figure {
+        
     margin: 0;
 }
 
-.photo-grid figcaption {
+
+.photo-grid caption {
     margin-top: 8px;
 
     padding: 0 4px;
