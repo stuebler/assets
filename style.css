@@ -29,6 +29,23 @@ body {
 }
 
 /* ========================================
+   Weißer Text (hpt. für Emojis)
+   ======================================== */
+
+.white-text {
+    color: white;
+    filter: grayscale(1) brightness(0) invert(1);
+}
+/* ========================================
+   Schwarzer Text
+   ======================================== */
+
+.black-text {
+    color: black;
+    filter: grayscale(1) brightness(0);
+}
+
+/* ========================================
    Allgemeine Links
    ======================================== */
 
@@ -450,6 +467,26 @@ body::before {
     overflow: hidden;
 }
 
+/* ========================================
+   Wichtige Karte
+   ======================================== */
+
+.importent {
+    border: 1px solid rgba(255, 75, 75, 1);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(115, 25, 25, 0.58),
+            rgba(40, 15, 15, 0.34)
+        );
+
+    box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.30),
+        0 0 30px rgba(255, 50, 50, 0.32),
+        inset 0 1px 0 rgba(255, 150, 150, 0.80),
+        inset 0 -1px 0 rgba(255, 30, 30, 0.20);
+}
 
 /* ========================================
    Große Karten – Text
@@ -491,22 +528,28 @@ body::before {
 }
 
 /* ========================================
-   Weißer Text (hpt. für Emojis)
+   Bilder
    ======================================== */
 
-.white-text {
-    color: white;
-    filter: grayscale(1) brightness(0) invert(1);
-}
-/* ========================================
-   Schwarzer Text
-   ======================================== */
+.big-card img {
+    width: auto;
+    height: auto;
 
-.black-text {
-    color: black;
-    filter: grayscale(1) brightness(0);
-}
+    object-fit: contain;
 
+    max-height: 475px;
+
+    margin-top: 18px;
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.25);
+
+    display: block;
+}
 
 /* ========================================
    Buttons – Liquid Glass
@@ -576,43 +619,6 @@ body::before {
         0 0 18px rgba(255, 255, 255, 0.08);
 }
 
-/* ========================================
-   Wichtige Karte
-   ======================================== */
-
-.importent {
-    border: 1px solid rgba(255, 205, 55, 0.90);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(95, 70, 15, 0.48),
-            rgba(35, 30, 15, 0.28)
-        );
-
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.25),
-        0 0 18px rgba(255, 200, 40, 0.18),
-        inset 0 1px 0 rgba(255, 225, 120, 0.65),
-        inset 0 -1px 0 rgba(255, 190, 30, 0.15);
-}
-
-.importent:hover {
-    background:
-        linear-gradient(
-            135deg,
-            rgba(115, 85, 18, 0.58),
-            rgba(40, 35, 15, 0.34)
-        );
-
-    border-color: rgba(255, 215, 70, 1);
-
-    box-shadow:
-        0 14px 40px rgba(0, 0, 0, 0.30),
-        0 0 30px rgba(255, 200, 40, 0.32),
-        inset 0 1px 0 rgba(255, 235, 150, 0.80),
-        inset 0 -1px 0 rgba(255, 190, 30, 0.20);
-}
 
 /* ========================================
    Aufzählungsblöcke
