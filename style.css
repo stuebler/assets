@@ -49,7 +49,7 @@ body {
    Allgemeine Links
    ======================================== */
 
-a:not(.nav-item):not(.button):not(.card) {
+a:not(.nav-item):not(.button):not(.card):not(.standart) {
     color: white;
 
     font-weight: bold;
@@ -64,7 +64,7 @@ a:not(.nav-item):not(.button):not(.card) {
         text-shadow 0.2s;
 }
 
-a:not(.nav-item):not(.button):not(.card):hover {
+a:not(.nav-item):not(.button):not(.card):not(.standart):hover {
     text-decoration: underline;
 
     opacity: 0.85;
@@ -136,7 +136,7 @@ body::before {
     color: white;
 }
 
-.page-header h1 {
+.page-header h1:not(.standart) {
     font-size: 42px;
 
     margin: 0 0 10px;
@@ -147,7 +147,7 @@ body::before {
         0 2px 7px rgba(0, 0, 0, 0.8);
 }
 
-.page-header p {
+.page-header p:not(.standart) {
     font-size: 22px;
 
     margin: 0;
@@ -165,6 +165,7 @@ body::before {
 
 .navbar { 
     position: fixed; 
+    isolation: isolate;
  
     top: 0; 
     left: 0; 
@@ -403,7 +404,7 @@ body::before {
     line-height: 1;
 }
 
-.card h2 {
+.card h2:not(.standart) {
     margin: 15px 0 10px;
 
     color: white;
@@ -412,7 +413,7 @@ body::before {
         0 2px 5px rgba(0, 0, 0, 0.8);
 }
 
-.card p {
+.card p:not(.standart) {
     margin: 0;
 
     line-height: 1.5;
@@ -423,7 +424,7 @@ body::before {
         0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
-.card img {
+.card img:not(.standart) {
     width: 100%;
     height: 500px;
 
@@ -498,7 +499,7 @@ body::before {
     margin-bottom: 10px;
 }
 
-.big-card h2 {
+.big-card h2:not(.standart) {
     margin: 5px 0 15px;
 
     color: white;
@@ -507,7 +508,7 @@ body::before {
         0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-.big-card p {
+.big-card p:not(.standart) {
     line-height: 1.6;
 
     color: rgba(255, 255, 255, 0.97);
@@ -516,7 +517,7 @@ body::before {
         0 1px 4px rgba(0, 0, 0, 0.85);
 }
 
-.big-card ul {
+.big-card ul:not(.standart) {
     padding-left: 25px;
 
     line-height: 1.8;
@@ -531,7 +532,7 @@ body::before {
    Bilder
    ======================================== */
 
-.big-card img {
+.big-card img:not(.standart) {
     width: auto;
     height: auto;
 
@@ -603,7 +604,7 @@ body::before {
 .big-card .button:hover,
 .connection-controls button:hover,
 .copy-button:hover,
-.members-btn:hover {
+.navbar .button:hover {
     background:
         linear-gradient(
             135deg,
@@ -692,7 +693,7 @@ body::before {
 }
 
 
-.photo-grid caption {
+.photo-grid figcaption {
     margin-top: 8px;
 
     padding: 0 4px;
@@ -1008,11 +1009,11 @@ footer {
         display: none;
     }
 
-    .logo img {
+    .nav-logo img {
         height: 32px;
     }
 
-    .members-btn {
+    .navbar .button {
         padding: 9px 15px;
     }
 
@@ -1063,7 +1064,8 @@ footer {
         gap: 12px;
     }
 
-    .photo-grid img {
+    .photo-grid img,
+    .photo-grid video {
         height: auto;
 
         max-height: 400px;
@@ -1102,22 +1104,12 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
 
-    html {
-        scroll-behavior: auto;
-    }
-
-    .card,
-    .big-card .button,
-    .connection-controls button,
-    .copy-button,
-    .nav-item {
-        transition: none;
-    }
-
-    .card:hover,
-    .big-card .button:hover,
-    .connection-controls button:hover,
-    .copy-button:hover {
-        transform: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
