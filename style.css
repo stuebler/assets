@@ -556,10 +556,7 @@ body::before {
    Buttons – Liquid Glass
    ======================================== */
 
-.big-card .button,
-.connection-controls button,
-.copy-button,
-.navbar .button {
+.button {
     display: inline-block;
 
     padding: 12px 20px;
@@ -601,10 +598,7 @@ body::before {
         box-shadow 0.2s ease;
 }
 
-.big-card .button:hover,
-.connection-controls button:hover,
-.copy-button:hover,
-.navbar .button:hover {
+.button:hover {
     background:
         linear-gradient(
             135deg,
@@ -620,6 +614,67 @@ body::before {
         0 0 18px rgba(255, 255, 255, 0.08);
 }
 
+/* ========================================
+   Großer Button
+   ======================================== */
+
+.long-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 20px;
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30, 30, 30, 0.38),
+            rgba(30, 30, 30, 0.20)
+        );
+
+    backdrop-filter:
+        blur(12px)
+        saturate(160%);
+
+    -webkit-backdrop-filter:
+        blur(12px)
+        saturate(160%);
+
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.long-button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(50, 50, 50, 0.48),
+            rgba(35, 35, 35, 0.28)
+        );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 0 18px rgba(255, 255, 255, 0.08);
+}
 
 /* ========================================
    Aufzählungsblöcke
@@ -845,6 +900,161 @@ body::before {
 .connection-card.theater-mode .connection-controls button:hover {
     opacity: 1;
 }
+
+/* ========================================
+   Formular
+   ======================================== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.field label {
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 0 1px 4px rgba(0,0,0,.8);
+}
+
+.field-input,
+.field-textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    background: rgba(0,0,0,.30);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 5px rgba(0,0,0,.2);
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.field-input {
+    min-height: 48px;
+}
+
+.field-textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+    color: rgba(255,255,255,.58);
+}
+
+.field-input:focus,
+.field-textarea:focus {
+    border-color: rgba(255,255,255,.85);
+    background: rgba(0,0,0,.42);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.12);
+}
+
+.field-input[aria-invalid="true"],
+.field-textarea[aria-invalid="true"] {
+    border-color: #ff7777;
+}
+
+.field-hint,
+.field-error {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.field-hint {
+    color: rgba(255,255,255,.72);
+}
+
+.field-error {
+    color: #ffaaaa;
+    min-height: 0;
+}
+
+.message-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#message-count {
+    color: rgba(255,255,255,.72);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.field-submit {
+    width: 100%;
+    margin-top: 5px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.field-submit:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.field-status {
+    min-height: 24px;
+    margin: 16px 0 0;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.field-status.success {
+    color: #a7f3b2;
+}
+
+.field-status.error {
+    color: #ffaaaa;
+}
+
+.field-privacy {
+    margin: 15px 0 0;
+    color: rgba(255,255,255,.72);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.field-turnstile {
+    margin: 12px 0 18px;
+    padding: 0;
+    border: none;
+    border-radius: 22px;
+    overflow: hidden;
+    width: fit-content;
+    line-height: 0;
+}
+
+.field-honeypot {
+    position: absolute !important;
+    left: -10000px !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+}
+
+@media (max-width: 600px) {
+    .field-content {
+        padding: 15px;
+    }
+
+    .field-card {
+        padding: 22px;
+    }
+
+    .field-textarea {
+        min-height: 170px;
+    }
+}
+
 
 /* ========================================
    Code-Header
@@ -1090,9 +1300,7 @@ footer {
 
     /* Buttons */
 
-    .big-card .button,
-    .connection-controls button,
-    .copy-button {
+    .button {
         padding: 11px 17px;
     }
 }
