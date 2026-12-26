@@ -532,7 +532,7 @@ body::before {
    Bilder
    ======================================== */
 
-.big-card img:not(.standart) {
+.big-card img:not(.standart):not(.photo-grid) {
     width: auto;
     height: auto;
 
@@ -718,49 +718,34 @@ body::before {
 
 .photo-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(2, 1fr);
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
-
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin-top: 20px;
+}
+
+.photo-grid a {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 .photo-grid img,
 .photo-grid video {
-    width: 100%;
-
-    height: 220px;
-
-    object-fit: cover;
-
-    border-radius: 14px;
-
     display: block;
-
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.5);
-
-    box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.25);
-        
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     margin: 0;
-}
-
-
-.photo-grid figcaption {
-    margin-top: 8px;
-
-    padding: 0 4px;
-
-    font-size: 14px;
-
-    line-height: 1.4;
-
-    color: white;
-
-    text-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
 /* ========================================
@@ -1269,18 +1254,15 @@ footer {
     /* Fotogalerie */
 
     .photo-grid {
-        grid-template-columns: 1fr;
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
     }
 
     .photo-grid img,
     .photo-grid video {
         height: auto;
-
         max-height: 400px;
     }
-
 
     /* Code */
 
